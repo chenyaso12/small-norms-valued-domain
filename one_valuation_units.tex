@@ -1,0 +1,676 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\F}{\mathbb F}
+\date{29 December 2026}
+\author{Pengcheng Chen}
+\title{Small norms and unit bases in split orders over a valued domain}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a monogenic order defined by a product of distinct monic
+linear factors plus a unit. Assume that a real-valued nonarchimedean
+valuation is nonpositive on the nonzero elements of the coefficient
+domain and negative on at least one difference of centers.
+Outside scalar multiples of units, the degree of the norm is at
+least the minimum weighted degree of a center, with edge weights
+given by the degrees of the pairwise differences. We determine when this
+bound is attained, classify the equality orbits and count them when
+the ring of elements of degree at most zero is finite. Linear
+representatives suffice except in a specific four-center configuration,
+where quadratic representatives are also needed.
+The proof makes every branch degree nonnegative by multiplication
+by natural units. It also gives a unit basis over the coefficient
+domain without assuming discreteness, normality or a restriction on
+the characteristic.
+\end{abstract}
+
+\section{A valuation criterion}
+
+For a monic polynomial obtained by adding a unit to a product of
+linear factors, those factors become units in the quotient.
+Multiplying by them preserves the degree of the norm. How small
+can that degree be outside scalar multiples of units? Over
+$\F_2[T]$ with centers $0,1,T$ the natural cut bound is one, yet
+the first such degree is two. With centers $0,1,T,T+1$ the bound
+is two and there are exactly two equality orbits, both quadratic.
+
+Theorem~\ref{norm} gives the bound. Theorem~\ref{sharp} determines
+attainment and the possible shapes. Proposition~\ref{orbits} and
+Corollary~\ref{counts} identify repetitions and count orbits.
+The argument takes place in the polynomial order. Its normalization
+can have extra units, even for a plane cubic as in the final example.
+
+Let $A$ be a domain with fraction field $K$,
+equipped with a real-valued nonarchimedean valuation $\nu$ on $K$.
+Write $\delta=-\nu$, put $\delta(0)=-\infty$ and assume
+$\delta(x)\ge0$ for $x\in A\setminus\{0\}$. We call $\delta$ the
+degree. Thus the degree of a sum is at most the larger degree,
+with equality for unequal degrees.
+In particular all units have degree zero. Take distinct $x_i\in A$,
+$1\le i\le d$, $d\ge2$, and $a\in A^\times$. Suppose
+$\delta(x_i-x_j)>0$ for at least one pair. Set
+\[
+ f(Z)=\prod_i(Z-x_i)+a,\qquad R=A[Z]/(f),\quad
+ \beta=Z\bmod f,\quad u_i=\beta-x_i.
+\]
+\begin{theorem}\label{unit}
+The polynomial $f$ is separable and irreducible over $K$ and splits
+over its completion at $\nu$. For any index $h$, multiplication gives an isomorphism
+\[
+ A^\times\times\Z^{d-1}\longrightarrow R^\times,\qquad
+ (c,(n_i)_{i\ne h})\longmapsto c\prod_{i\ne h}(\beta-x_i)^{n_i}.
+\]
+\end{theorem}
+\paragraph{Previous work.}
+For shift one and complex polynomial centers, see
+\cite[Lemmas 2.1--2.2 and Proposition 2.3]{Chen} for the root
+estimates, irreducibility, cut argument and unit basis. For the
+strict cubic case see also \cite[Proposition 4]{Zi}.
+We use the interpolation and exchange method of \cite{Chen}.
+In the strict degree setting with centers $0,p_1,\ldots,p_{d-1}$
+of increasing positive degrees after the initial zero, the cut
+bound below equals $\sum_i\deg p_i$. The same number occurs in
+Ziegler's height bound for nonconstant units
+\cite[\S3, Proposition 3]{Zi2}. Height counts positive contributions.
+The degree of the norm uses the signed sum, which vanishes on units.
+For general nonzero elements we first make every contribution
+nonnegative by integral translations and then analyze equality in
+the cut bound.
+
+In the quadratic case over $k[T]$ in characteristic different from
+two, completing the square gives $D=z^2-a$ with
+$z=(x_1-x_2)/2$. The threshold is $\deg D/2$, familiar from
+the continued fraction criterion in \cite[Proposition 3.9]{Mer}.
+For a number field analogue of a small norm problem up to associates,
+see \cite[Theorem 1]{LP} on simplest cubic fields.
+The graph calculations take
+place over the reals regardless of the characteristic of $K$.
+We compare earlier results on graph reduction below, and discuss
+the affine hyperplane question of Ford \cite[Example 1.5]{Ford}
+in the last section.
+
+\begin{proof}[Proof of splitting and irreducibility]
+Write $w_{ij}=\delta(x_i-x_j)$ for distinct indices, $w_{ii}=0$,
+$s_i=\sum_j w_{ij}$, $D_i=\prod_{j\ne i}(x_i-x_j)$.
+The relation of degree-zero differences together with equality
+is an equivalence relation by nonnegativity and the ultrametric
+inequality. The positive edges connect different classes, so
+$s_i>0$ and the graph is connected. In the completion at $\nu$,
+\[
+ f(x_i+z/D_i)=a+z\prod_{j\ne i}\left(1+\frac{z}{D_i(x_i-x_j)}\right).
+\]
+The correction coefficients in the factors have strictly positive
+valuation. The reduction is $\bar a+z$, giving a unit root by
+simple-root lifting. Explicitly, starting at $-a$, Newton correction
+preserves the unit derivative and at least doubles the positive
+valuation of a nonzero error, so convergence holds also for real
+value groups. Thus roots $\beta_i$ satisfy
+$\delta(\beta_i-x_i)=-s_i$ and for $i\ne j$,
+$\delta(\beta_i-x_j)=\delta(\beta_i-\beta_j)=w_{ij}$.
+They are distinct. Thus each root defines a different branch.
+
+The degree is nonnegative even on every nonzero element
+of the integral closure $\widetilde A$ of $A$ in $K$. Indeed for
+$x\in\widetilde A\setminus\{0\}$, a common nonzero denominator
+$b\in A$ for a finite set of $A$-module generators of $A[x]$
+gives $b x^n\in A$ for every $n\ge0$. Thus
+$\delta(b)+n\delta(x)\ge0$ for all $n$, forcing $\delta(x)\ge0$.
+In a proper monic factorization over $K$ the coefficients are
+integral over $A$ as symmetric functions of integral roots. They
+therefore belong to $\widetilde A$, on whose units the degree
+vanishes. Choose a positive
+edge $ij$ across the partition of roots, with $i$ in the root
+set $I$ of the first factor $g$ and $j$ outside $I$. Then
+$\delta(g(x_j))=\sum_{l\in I}w_{jl}\ge w_{ji}>0$. This contradicts
+$g(x_j)\mid a$ in $\widetilde A$. In particular $R$ embeds in
+$K(\beta)$ and is a domain.
+
+\end{proof}
+
+\section{Reducing the vector of degrees}\label{reduction}
+For a nonempty proper subset $I$ of the vertex set put
+\[
+ C(I)=\sum_{i\in I,\,j\notin I}w_{ij},\qquad
+ \kappa=\min_I C(I),\qquad w(i,J)=\sum_{j\in J}w_{ij}.
+\]
+Call a vector effective if all its coordinates are nonnegative.
+Let $L$ have diagonal $s_i$ and off-diagonal entries $-w_{ij}$.
+Its kernel consists of constants by the identity
+$z^tLz=\sum_{i<j}w_{ij}(z_i-z_j)^2$ and connectivity.
+For $0\ne u\in R$ write $v_i$ for the degree of its evaluation
+at $\beta_i$. Then
+\[
+ N(u):=\delta(\operatorname{Norm}_{K(\beta)/K}u)=\sum_i v_i\ge0
+\]
+since multiplication on the power basis has determinant in $A$.
+Write $U=\langle u_1,\ldots,u_d\rangle$. The $u_i$ are units because
+$\prod_i u_i=-a$. Their degree vectors are the columns of $-L$.
+For $n\in\Z^d$, multiplication by $\prod_i u_i^{n_i}$ replaces $v$
+by $v-Ln$ and preserves $N(u)$. We call this a translation.
+Below, the polynomial representative of a translate always means
+its unique representative in $A[Z]$ of degree less than $d$.
+
+For divisor equivalence on graphs see \cite{BN}.
+Integer combinations of Laplacian columns for real weights already
+occur in \cite[\S1]{JM}, where the inequality defining a linear
+system is coordinatewise $>-1$. For reduced representatives and
+an ordering argument see \cite[Theorem 3.5 and proof of Lemma 4.1]{JM2}.
+One can also adjust the threshold in that ordering argument.
+If no translate of $v$ is effective, the translates with every entry
+$>-1$ form a finite set by the boundedness argument below. Thus
+some $0<\eta<1$ makes every translate have an entry $\le-\eta$.
+Applying the reduced-divisor ordering of \cite{JM2} to
+$v-(1-\eta)\mathbf1$ with empty linear system, then shifting
+back, gives a translate whose entries are strictly below the weight
+to earlier vertices in that ordering. We give a direct minimization
+proof. The key extra step is to exclude this ordering for elements
+of the order by interpolation.
+
+\begin{lemma}\label{effective}
+Every nonzero element of $R$ has a translate with effective degree
+vector.
+\end{lemma}
+\begin{proof}
+Minimize $\sum_i\max(-v_i,0)$ over the translates. The sum of
+coordinates is fixed, so a bound on the objective bounds every
+coordinate. A bounded set meets the lattice of translations in
+finitely many points. Indeed, after pinning one integer exponent
+at zero, the remaining columns of $L$ are linearly independent
+over $\mathbb R$. The inverse linear map on the sum-zero space
+takes bounded sets to bounded sets.
+
+If a minimizing vector has $v_q<0$, fix this index $q$. Among
+minimizers with $v_q<0$ minimize $\sigma^tv$, where
+$L\sigma$ equals one off $q$ and $1-d$ at $q$. Such a $\sigma$
+exists since the right side has sum zero. Starting with $J=\{q\}$,
+adjoin any vertex $i$ outside $J$ satisfying $v_i<w(i,J)$.
+If this stops with nonempty complement $I$, replace $v$ by
+$v-L\mathbf1_I$. Coordinates in $I$ remain nonnegative and those
+in $J$ can only increase. Either the negative mass decreases
+or every negative coordinate, including $v_q$, stays unchanged.
+$\sigma^tv$ decreases by $|I|$, again impossible.
+Thus the procedure orders all vertices. The initial strict inequality
+at $q$ holds since $w_{qq}=0$. Each inequality, once true, persists
+because the weights are nonnegative. Every nonempty initial set
+$J$ therefore satisfies $v_i<w(i,J)$ for all $i\in J$.
+
+Take the polynomial representative $H(\beta)$ of the translated
+element, with $r=\deg H<d$. On the first $r+1$ vertices we have
+\[
+ [Z^r]H=\sum_{i\in J}\frac{H(\beta_i)}
+                 {\prod_{j\in J\setminus\{i\}}(\beta_i-\beta_j)} .
+\]
+Every term has negative degree, contrary to the sign condition on
+$A$. This includes $r=0$.
+\end{proof}
+
+\begin{theorem}\label{norm}
+If $0\ne u\in R$ and $N(u)<\kappa$, then
+$u=c\prod_{i\ne h}u_i^{n_i}$ with $0\ne c\in A$ and $n_i\in\Z$,
+uniquely for each omitted index $h$.
+If $N(u)=\kappa$ and there is no such expression, some translate
+has degree vector
+\begin{equation}\label{boundary}
+ v_i=0\quad(i\in B),\qquad v_i=w(i,B)\quad(i\notin B),
+ \qquad C(B)=\kappa .
+\end{equation}
+In the latter case, every translate with effective vector and
+polynomial representative of degree $r$ in $Z$ satisfies
+\eqref{boundary} for some $B$ of size $r$.
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{effective}. If the translated representative is
+constant the assertion follows, using $\prod_i u_i=-a$.
+Uniqueness follows by summing degrees to identify the scalar
+degree, then using $\ker L$ and the pinned coordinate to identify
+all exponents. Cancellation in the domain $R$ gives the scalar itself.
+Otherwise let $r=\deg H\ge1$. Following the exchange argument in
+\cite[Lemma 2.2]{Chen}, choose a set $J$ of $r+1$ vertices maximizing
+\[
+ \sum_{\substack{i<j\\i,j\in J}}w_{ij}-\sum_{i\in J}v_i.
+\]
+Interpolation as in Lemma~\ref{effective} gives some $i\in J$
+with $v_i\ge w(i,J)$, since the leading coefficient is nonzero.
+Put $B=J\setminus\{i\}$. Replacing $i$ by any $k\notin B$ gives
+\[
+ w(k,B)-v_k\le w(i,B)-v_i\le0 .
+\]
+By nonnegativity,
+$N(u)\ge\sum_{k\notin B}v_k\ge C(B)\ge\kappa$.
+Equality forces every omitted coordinate on $B$ to vanish and
+each coordinate off $B$ to equal its cross weight. This proves
+\eqref{boundary} with $|B|=r$.
+\end{proof}
+
+\begin{proof}[Completion of the unit theorem]
+If $u$ is a unit then $N(u)=0<\kappa$. The scalar in
+Theorem~\ref{norm} is a unit since its $d$th power is a unit.
+Conversely the indicated products are units. This proves
+Theorem~\ref{unit}. In particular $R^\times=A^\times U$.
+\end{proof}
+
+\section{Attainment of the cut bound}
+
+The weights here are more special than general graph weights.
+Put $D=\max w_{ij}>0$. The relation $w_{ij}<D$ partitions the
+vertices into diameter classes, by the ultrametric inequality.
+
+\begin{lemma}\label{cuts}
+We have $\kappa=\min_i s_i$. A minimum cut with at least two
+vertices on both sides can occur only for $d=4$ with two disjoint
+pairs of weight zero and all other edges of weight $D$.
+Such a cut separates both zero pairs.
+\end{lemma}
+\begin{proof}
+For a cut with sides $B,I$ each of size at least two, suppose
+first that $B$ lies in a single class. Every vertex of $B$ sees
+an edge of weight $D$ across the cut. For $i\in B$ this gives
+$C(B)\ge w(i,I)+(|B|-1)D>s_i$. The same applies to $I$.
+In the remaining case each vertex still sees a cross edge of
+weight $D$, and the same estimate now gives $C(B)\ge s_i$
+for every vertex. This proves the minimum formula. Equality at
+a minimum forces all within-side weights to be $D$, and every
+vertex to see exactly one cross edge of weight $D$ with all its
+other cross weights zero. A vertex cannot have two zero neighbors
+in the opposite side since these would be at distance zero from
+one another. Each side thus has exactly two vertices and the two
+zero edges form a matching across the cut. Conversely, in this
+graph the cut with a positive edge on each side has weight
+$2D=\min_i s_i$.
+\end{proof}
+Put $A_0=\{c\in A:\delta(c)\le0\}$. The degree inequalities make
+$A_0$ a subring whose nonzero elements have degree zero. Write
+$E_i=\{j:w_{ij}=0\}$, including $i$. A zero class lies in a diameter class
+but may be strictly smaller. Vertices in a single zero class have identical
+weight rows, by the ultrametric inequality. A scalar multiple of a
+unit has norm degree $\kappa$ precisely when its nonzero scalar
+$c\in A$ satisfies $d\delta(c)=\kappa$.
+
+\begin{theorem}\label{sharp}
+For the elements of norm degree $\kappa$ outside
+$(A\setminus\{0\})U$, a complete list of representatives modulo
+$U$, allowing repetitions, is as follows. In both cases
+$b,c\in A_0\setminus\{0\}$.
+\begin{enumerate}
+\item $c+b(\beta-x_i)$, with $s_i=\kappa$ and
+$\delta(c+b(x_j-x_i))=0$ whenever $j\ne i$ and $w_{ij}=0$.
+\item In the exceptional four-vertex case of Lemma~\ref{cuts},
+$c+b(\beta-x_k)(\beta-x_l)$ with $w_{kl}=D$.
+\end{enumerate}
+The linear shape occurs at a prescribed minimum vertex $i$ exactly
+when $|E_i|<|A_0|$. The quadratic shape always occurs in the
+exceptional configuration. Thus the lower bound is attained outside
+the scalar multiples of units exactly when one of these alternatives
+holds.
+\end{theorem}
+\begin{proof}
+Take \eqref{boundary}. Multiplication by $\prod_{i\notin B}u_i$
+subtracts $L\mathbf1_{B^c}$. The resulting coordinates are zero on
+$B^c$ and $w(i,B^c)$ on $B$, interchanging the two sides. After any such translation take
+the new representative $H$ of degree $r<d$ in the power basis. Its degree need not be the old degree.
+
+If one side is a singleton we may now assume $B=\{i\}$. For $d\ge3$
+the other vertices cannot all lie in one diameter class, since
+then $s_i=(d-1)D$ and each other $s_j$ would be smaller.
+Choose $j$ outside the class of $i$, then $k\ne i$ outside
+the class of $j$. Thus $w_{ij}=w_{jk}=D$.
+On $\{i,j,k\}$ we have $v_t<w(t,\{i,j,k\})$ for all three
+vertices. Any further vertex sees at least one positive edge to
+$j,k$, so this strict inequality persists on adjoining it.
+Interpolation rules out $r\ge2$. For $d=2$ this is automatic.
+A nonzero scalar would have constant degree vector,
+whereas \eqref{boundary} has a zero and a positive entry. Write
+$H=c+b(Z-x_i)$. Subtracting the evaluations at $i$ and a vertex
+joined to it by a positive edge gives $\delta(b)=0$.
+Evaluation at $i$ gives $\delta(c)=0$. At a zero neighbor $j$,
+the difference between $H(\beta_j)$ and $c+b(x_j-x_i)$ has
+degree $-s_j<0$. Thus the latter must be nonzero, and this is
+also sufficient for degree zero there.
+
+Otherwise $B=\{k,l\}$ as in Lemma~\ref{cuts}. All $v_i<s_i$,
+so interpolation on four points gives $r\le2$. Write
+\[
+ H=c+t(Z-x_k)+b(Z-x_k)(Z-x_l).
+\]
+On the triple consisting of $k,l$ and one other vertex, the
+interpolation formula for the quadratic coefficient gives
+$\delta(b)\le0$ if $b\ne0$, since the third vertex has degree $D$
+and the two denominator weights there sum to $D$. The product
+term has degree $-2D+D=-D$ at $k,l$ if present. Subtracting the
+two evaluations now forces $t=0$, since a nonzero $t$ would
+give degree at least $D$ for their linear difference.
+Hence $b\ne0$ and both $b,c$ have degree zero.
+
+Conversely, for the linear shape the positive edges give degree
+$w_{ij}$, and the zero edges give degree zero by the noncancellation
+condition. For the quadratic shape, the product has degree $-D$ on
+the chosen edge and $D$ off it. Adding the constant gives
+\eqref{boundary} in both cases. An effective vector of this form cannot
+be equivalent to a positive constant vector $\lambda\mathbf1$.
+Indeed if $v=\lambda\mathbf1+Lz$ with $z$ integral, then $z$
+is nonconstant. On the nonempty proper set of its maximizers
+the sum of $Lz$ is at least $\kappa$, contradicting
+$\sum v_i=\kappa$ and nonnegativity. This excludes every scalar
+multiple of a product of the units. For the linear shape we must
+avoid $c/b=x_i-x_j$ for $j\in E_i\setminus\{i\}$. These are
+$|E_i|-1$ distinct nonzero forbidden values in $A_0$. If $A_0$
+is infinite take $b=1$ and choose $c$ outside this finite set and
+zero. If it is finite it is a field, so every possible ratio lies
+in it and every nonzero ratio is realized. This proves the criterion.
+For the quadratic shape take $b=c=1$.
+\end{proof}
+
+\subsection{Identifications and orbit counts}
+Write $P_B=\prod_{i\in B}u_i$.
+\begin{proposition}\label{orbits}
+The representatives in Theorem~\ref{sharp} are equivalent precisely
+under the following operations and their compositions.
+For the linear shape one can change the center within $E_i$ by
+\[
+ c+bu_i=c+b(x_j-x_i)+b u_j .
+\]
+For the two-point linear case or the four-point quadratic case
+one can also use the complementary set via
+\[
+ (c+bP_B)P_{B^c}=-ab+cP_{B^c}.
+\]
+In addition one can scale both coefficients by any power of $-a$
+modulo $U$, or by any element of $A^\times$ modulo $R^\times$.
+
+No linear shape is equivalent to a quadratic one.
+\end{proposition}
+\begin{proof}
+The displayed identities follow from $u_i-u_j=x_j-x_i$ and
+$P_BP_{B^c}=-a$. Each indicated change is allowed for the specified
+group. To see that these operations suffice, first suppose two equivalent representatives have
+the same degree vector. The translating exponents are all equal by
+$\ker L$, so $U\cap A^\times=\langle-a\rangle$. For equal vectors
+of linear type the centers belong to the same zero class. For
+quadratic type the zero coordinates specify $B$. After aligning
+centers, comparison in the power basis gives exactly the stated
+scaling, using $R^\times=A^\times U$ for the second equivalence.
+If the vectors differ, write $v-v'=Lz$ and let $I$ be the set of
+maximizers of the nonconstant integral vector $z$. Then
+\[
+ \kappa\ge\sum_{i\in I}v_i\ge\sum_{i\in I}(v_i-v'_i)
+ \ge C(I)\ge\kappa .
+\]
+Indeed each edge across $I$ has an integral exponent jump at
+least one. Equality gives $\operatorname{supp}v\subseteq I$ and
+$\operatorname{supp}v'\subseteq I^c$. Thus $v$ and $v'$ have
+disjoint supports. For two linear shapes
+these are complements of zero classes, so there are just two such
+classes. All cross weights equal $D$ by the ultrametric inequality.
+Both centers are minimum vertices, so the classes have equal
+size $n$. The set $I$ is a whole class, giving
+$n^2D=C(I)=\kappa=nD$, hence $d=2$. Two quadratic shapes with
+disjoint supports have complementary index sets. In each case
+complementation aligns the degree vectors and the preceding scalar
+argument applies. Finally in the
+exceptional graph each zero pair $p,q$ satisfies
+$(Lz)_p-(Lz)_q=2D(z_p-z_q)$. The difference within that pair is
+zero for a linear shape and $\pm D$ for a quadratic one, so the
+two shapes never coincide modulo units.
+\end{proof}
+
+\begin{corollary}[Finite degree-zero ring]\label{counts}
+Suppose $|A_0|=q<\infty$. Count the elements in
+Theorem~\ref{sharp} up to multiplication by $R^\times$.
+For $d=2$ there are $q-1$ orbits. For $d\ge3$, let
+$\mathcal E$ be the set of distinct zero classes $E_i$ with
+$s_i=\kappa$, and let $\epsilon=1$ in the exceptional four-vertex
+case and zero otherwise. The number of orbits is
+\[
+ \sum_{E\in\mathcal E}(q-|E|)+2\epsilon(q-1).
+\]
+For all $d\ge2$, the count modulo $U$ is obtained
+by multiplying the corresponding answer by
+$(q-1)/\operatorname{ord}_{A_0^\times}(-a)$.
+\end{corollary}
+\begin{proof}
+Since $A_0$ is a finite domain, it is a field and
+$A^\times=A_0^\times$. Fix a center in each minimum zero class
+and normalize $b=1$. The linear constant term has $q-|E|$
+choices, since the forbidden differences include zero when the
+center itself is included. For $d=2$ both classes are singletons
+and we use just one center by complementation. Returning to that
+center by a second complementation only scales by $-a$.
+For the exceptional graph the four choices of a positive edge
+give two complementary pairs. Each pair contributes $q-1$
+quadratic representatives after fixing one side and $b=1$.
+Proposition~\ref{orbits} proves these counts have no further
+identifications. Finally $R^\times/U\simeq
+A_0^\times/\langle-a\rangle$, and multiplication on nonzero elements
+is free since $R$ is a domain.
+\end{proof}
+
+\subsection{Examples and limits of the hypotheses}
+\begin{example}
+In $A=k[S]$ with centers $0,1,S,S+1$ the minimum cut has weight
+two. The additional shape $1+\beta(\beta-S)$ has zero degrees
+at the branches near $0,S$ and degree one at the other two.
+It cannot be reduced to the first shape by unit multiplication.
+Indeed the two positive coordinates of any vector of the first
+shape are at the two vertices of a single zero pair. Their
+difference is zero, whereas for the displayed example the
+difference on either zero pair is odd. On a zero pair the
+difference of two entries of $Lz$ is always even.
+If $k=\F_q$ there are $2(q-2)$ linear and $2(q-1)$ quadratic
+orbits modulo all units. For $q=2$ only the two quadratic orbits
+remain. For $q=3$ all six orbits together split into twelve modulo
+$U$ if $a=-1$, and remain six if $a=1$.
+\end{example}
+
+\paragraph{A lower bound that is not attained.}
+Over $\mathbb F_2[T]$ with centers $0,1,T$ and $a=1$, the minimum
+degree of a vertex is one and both minimizing vertices have a
+two-element zero class. In fact no norm has degree one. Modulo
+either monic linear polynomial $p$ the defining cubic has no
+root in $\mathbb F_2$, so the quotient by $p$ is a field.
+If $p$ divides the norm then multiplication is singular there,
+so the element is zero modulo $p$ and $p^3$ divides the norm.
+On the other hand $1+\beta-T$ has norm $T^2+T+1$.
+Its degree is not divisible by three, so this element is outside
+the scalar multiples of units and the first degree there is two.
+
+Degree zero also need not imply invertibility. Over $\Z[T]$
+with centers $0,T$ and $a=1$, the element $2$ has norm $4$,
+and $2+2\beta$ is a valid equality representative with both
+coefficients nonunits.
+
+\paragraph{The sign assumption matters.}
+Take $A=\mathbb C[t,t^{-1}]$ with the degree at infinity and
+$f=Z(Z-t)+1$. The unique edge has positive weight but
+$\delta(t^{-1})<0$. The order is
+\[
+ \mathbb C[\beta,\beta^{-1},(\beta^2+1)^{-1}],
+ \qquad t=(\beta^2+1)/\beta.
+\]
+Indeed both natural factors are units and these substitutions
+give inverse maps. The unit $\beta-\mathrm i$ has different orders
+at $\beta=\mathrm i$ and $-\mathrm i$ in the rational function field,
+whereas every $c t^n\beta^m$ for $c\in\mathbb C^\times$ has equal
+orders there. Thus a connected graph by itself does not suffice.
+
+\paragraph{A nondiscrete, nonnormal example.}
+In the group algebra $k[\mathbb Q]$, write $t^q$ for the monomial
+of exponent $q$. Use the highest exponent as degree and take
+$A=k[t^q:q\in\mathbb Q,\ q\ge1]$ for a field $k$.
+The highest term is multiplicative, and the exponent extends to
+fractions by subtraction. The element $t^{1/2}=t^{3/2}/t$
+is integral over $A$ but is absent from it. The valuation group
+is $\mathbb Q$. With centers $0,t,t^{3/2}$ the three weights
+are $1,3/2,3/2$, hence the first possible degree is $5/2$.
+It is attained by $1+\beta$, for any nonzero constant shift.
+
+\section{Boundaries and arrangements}
+\begin{corollary}
+Let $X$ be a normal integral projective variety over a field $k$
+with global functions $k$, and $D$ a prime divisor. Set
+$A=\Gamma(X\setminus D,\mathcal O_X)$. Theorems~\ref{unit},
+\ref{norm} and \ref{sharp} apply for the pole degree at $D$
+with distinct centers in $A$, at least one nonconstant difference
+and $a\in k^\times$. Here $A^\times=k^\times$ and $A_0=k$.
+\end{corollary}
+\begin{proof}
+A function regular off $D$
+with nonnegative order at $D$ has no divisorial pole, hence is
+global by normality. Thus each nonconstant element has positive
+pole order. Restrict the valuation to the fraction field of $A$.
+\end{proof}
+In particular one may remove a single closed point of any degree
+on a smooth geometrically integral projective curve. No common
+parameter for the centers is required.
+
+\begin{corollary}
+For any domain $B$, distinct centers in $B[T_1,\ldots,T_n]$,
+at least one nonconstant difference in the variables, and
+$a\in B^\times$, the units of the resulting order modulo
+$B^\times$ are freely generated by any $d-1$ natural factors.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{unit} with total degree extended to fractions by
+subtraction. Highest homogeneous parts multiply without vanishing.
+The units of the polynomial ring are exactly those of $B$.
+\end{proof}
+
+\begin{corollary}
+Over any field $k$, take nonconstant affine linear forms $f_i$
+in $n\ge2$ variables with distinct zero hyperplanes, not all parallel.
+Here the hyperplanes are understood geometrically.
+Then $\prod_i f_i+a$ for $a\in k^\times$ is absolutely irreducible.
+Modulo $k^\times$ any $d-1$ forms freely generate the units of
+its coordinate ring.
+\end{corollary}
+\begin{proof}
+Over the algebraic closure choose a direction outside the finitely
+many kernels of the linear parts. With coordinate $Z$ along it
+write $f_i=c_i(Z-x_i)$ with nonzero constant $c_i$. Distinctness
+gives distinct affine centers. Nonparallelism gives a nonconstant
+difference. Divide by $\prod c_i$ and apply the polynomial case.
+Irreducibility over the fraction field implies irreducibility in
+the polynomial ring since the polynomial in $Z$ is monic.
+For a unit defined over $k$ remove its powers of the original forms.
+A vector in the original coordinate ring becoming scalar after
+field extension was already scalar, by extending a basis containing
+one. This also covers finite fields.
+\end{proof}
+
+More generally assume geometrically distinct hyperplanes, not all
+parallel, defined over a finite Galois extension of $k$ and permuted
+by its Galois group. Assume their defining product is over $k$.
+Normalize each form by making its first nonzero linear coefficient
+one, using a fixed ordering of variables. The resulting forms are
+permuted exactly and the discarded total scalar lies in $k^\times$
+by invariance. Absorb it into the shift. The descended basis modulo
+$k^\times$ uses all but one of the products over the orbits.
+Indeed an invariant exponent class modulo $\Z\mathbf1$ has an
+invariant lift since each permuted vector differs by a constant vector
+whose sum is zero in $\Z$. Orbit indicators freely generate the
+invariant vectors, and their sum is $\mathbf1$. The scalar descends
+as above.
+
+Ford \cite[Example 1.5]{Ford} asks about generation in a setting
+of normal varieties over an algebraically closed field, with
+irreducibility assumed and the hyperplanes pairwise intersecting.
+For distinct hyperplanes the corollary answers that generation
+question and also permits partial parallelism and singular
+coordinate rings. In characteristic zero the assertion for
+individual inputs also follows from \cite{Chen}. For any
+fixed input, unit and inverse, embed the finitely generated field of
+coefficients into $\mathbb C$. Substituting $T_j=c_j t$ with the
+$c_j$ algebraically independent over that field embeds its polynomial
+ring and preserves total degrees. After a constant scaling to normalize
+the shift, the univariate theorem applies. Removing the resulting
+powers of the natural factors, injectivity in the power basis gives
+scalar descent. Thus the general domain and valuation hypotheses
+are central to the present formulation. Ford's homogeneous
+result \cite[Theorem 3.14 and Example 3.15]{Ford} concerns
+irreducible homogeneous factors defining distinct hypersurfaces,
+with coprime degrees collectively and the invertibility assumption
+of his Section 3. For stabilizers in positive characteristic see
+\cite[Section 2.3, Proposition 2.19]{SA}. That result treats shift
+$-1$ over $\mathbb F_q[x]$, with center differences bounded below
+in absolute value by a fixed positive multiple of the maximum
+center size, outside finitely many inputs in that family.
+
+Repetitions matter, since $Z^2T+1=0$
+gives the Laurent ring $k[Z,Z^{-1}]$ of unit rank one modulo scalars. This refutes the expected rank
+with repetitions, while $Z$ still generates modulo constants.
+For all parallel forms the equation reduces to a univariate one
+after a coordinate change.
+
+\paragraph{An affine example where normalization adds units.}
+On $xy(x+y-3)+1=0$ over $\C$, the point $(1,1)$ is singular.
+In the function field put $t=(1-1/y)/(x-1)$. Direct substitution
+using the equation gives
+\[
+ x=(t+1)^2/t,\qquad y=-1/(t(t+1)),\qquad x+y-3=t^2/(t+1).
+\]
+The relation $t^2+(2-x)t+1=0$ gives integrality and makes
+$t$ a unit after adjoining it. Since $(t+1)^{-1}=-ty$, the
+resulting ring is $\C[t,t^{-1},(t+1)^{-1}]$, an integrally closed
+localization with the same fraction field. The two roots of
+$t^2+t+1$ both map to $(1,1)$, so $t$ cannot come from the
+original ring. In the basis $t,t+1$ modulo constants the vectors
+of $x,y$ are $(-1,2),(-1,-1)$. The corollary thus gives index
+three for the original units inside the normalized units.
+In fact $t^3=1/(xy^2)$, so the class of the new unit $t$ generates
+this quotient.
+
+\medskip
+\noindent The references to Ford and Soffer Aranov use the preprint
+numbering. The reference to Ziegler's 2010 paper uses the author's
+manuscript numbering.
+\paragraph{Use of AI tools.}
+The manuscript was primarily generated and prepared with AI assistance. Independent human verification of the mathematical arguments is not claimed.
+
+\begin{thebibliography}{10}\raggedright
+\bibitem{BN} M. Baker and S. Norine,
+\href{https://doi.org/10.1016/j.aim.2007.04.012}{Riemann--Roch and Abel--Jacobi theory on a finite graph},
+\emph{Adv. Math.} 215 (2007), 766--788.
+\bibitem{JM} R. James and R. Miranda,
+\href{https://doi.org/10.1090/S0002-9939-2013-11671-0}{A Riemann--Roch theorem for edge-weighted graphs},
+\emph{Proc. Amer. Math. Soc.} 141 (2013), 3793--3802.
+\bibitem{JM2} R. James and R. Miranda,
+\href{https://doi.org/10.1216/RMJ-2016-46-5-1559}{Linear systems on edge-weighted graphs},
+\emph{Rocky Mountain J. Math.} 46 (2016), 1559--1574.
+\bibitem{Zi} V. Ziegler,
+\href{https://doi.org/10.5802/jtnb.587}{Thomas' conjecture over function fields},
+\emph{J. Th\'eor. Nombres Bordeaux} 19 (2007), 289--309.
+\bibitem{Zi2} V. Ziegler,
+\href{https://doi.org/10.1216/RMJ-2010-40-2-723}{On Thue equations of splitting type over function fields},
+\emph{Rocky Mountain J. Math.} 40 (2010), 723--747.
+\bibitem{Chen} P. Chen, Split Thue equations with strictly increasing
+degrees and a diameter criterion for units,
+\href{https://aixiv.online/html/2612.10221v1}{aiXiv:2612.10221v1} (2026).
+\bibitem{Mer} O. Merkert,
+\href{https://ricerca.sns.it/retrieve/8f710158-17d1-4fb1-9f5d-2581902662eb/thesis.olaf.merkert.pdf}{Reduction and specialization of hyperelliptic continued fractions},
+doctoral thesis, Scuola Normale Superiore, Pisa, 2015--2016.
+\bibitem{LP} F. Lemmermeyer and A. Peth\H{o},
+Simplest cubic fields, \emph{Manuscripta Math.} 88 (1995), 53--58,
+\href{https://arxiv.org/abs/1202.6022}{arXiv:1202.6022}.
+\bibitem{Ford} T. J. Ford,
+\href{https://doi.org/10.1142/S0219498814500650}{The group of units on an affine variety},
+\emph{J. Algebra Appl.} 13 (2014), 1450065,
+\href{https://arxiv.org/abs/1303.5687v2}{arXiv:1303.5687v2}.
+\bibitem{SA} N. Soffer Aranov,
+Counterexamples to Minkowski's
+conjecture and escape of mass in positive characteristic,
+\href{https://doi.org/10.2140/cnt.2024.13.179}{\emph{Combin. Number Theory} 13 (2024), 179--205},
+\href{https://arxiv.org/abs/2303.03208v2}{arXiv:2303.03208v2}.
+\end{thebibliography}
+\end{document}
